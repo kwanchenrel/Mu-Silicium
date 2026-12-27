@@ -1,0 +1,27 @@
+name: Build UEFI for Mi 8 (dipper)
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - 'Platforms/Xiaomi/dipperPkg/**'
+      - 'Resources/Configs/dipper.toml'
+      - 'Resources/DTBs/dipper.dtb'
+      - '.github/workflows/build_dipper.yml'
+env:
+  CI_BUILD: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup environment
+        run: bash ./setup_env.sh -p apt
+      - name: Build dipper UEFI (DEBUG)
+        run: ./build_uefi.py -d dipper -r DEBUG -c -m 0
+      - name: Upload dipper UEFI image
+        uses: actions/upload-artifact@v4
+        with:
+          name: uefi-dipper
+          path: ./Mu-dipper*
+          compression-level: 9
