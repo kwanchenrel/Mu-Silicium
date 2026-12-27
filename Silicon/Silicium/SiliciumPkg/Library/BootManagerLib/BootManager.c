@@ -159,6 +159,11 @@ PlatformBootManagerPriorityBoot (IN OUT UINT16 **BootNext)
   // Get Boot Manager Flag
   BootManagerFlag = EnterBootManager ();
   if (BootManagerFlag == FALSE) {
+    Status = MsBootOptionsLibGetDefaultBootApp (&LoadOption, NULL);
+    if (!EFI_ERROR (Status)) {
+      EfiBootManagerBoot           (&LoadOption);
+      EfiBootManagerFreeLoadOption (&LoadOption);
+    }
     return;
   }
 
@@ -221,7 +226,7 @@ PlatformBootManagerUnableToBoot ()
   gBS->Stall (10000000);
 
   // Shutdown
-  gRT->ResetSystem (EfiResetShutdown, EFI_SUCCESS, 0, NULL);
+  gRT->ResetSystem (EfiResetCold, EFI_SUCCESS, 0, NULL);
 
   // Do Cpu Dead Loop
   CpuDeadLoop ();

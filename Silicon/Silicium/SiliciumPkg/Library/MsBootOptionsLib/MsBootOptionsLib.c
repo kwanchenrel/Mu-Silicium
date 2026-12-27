@@ -76,7 +76,8 @@ MsBootOptionsLibGetDefaultBootApp (
   IN OUT EFI_BOOT_MANAGER_LOAD_OPTION *LoadOption,
   IN     CHAR8                        *Parameter)
 {
-  return EFI_UNSUPPORTED;
+  STATIC EFI_GUID mHakiosLoaderGuid = { 0x4A7F2E10, 0x9B5C, 0x4D3E, { 0x8F, 0x1A, 0x2B, 0x3C, 0x4D, 0x5E, 0x6F, 0x70 } };
+  return BuildFwLoadOption (LoadOption, &mHakiosLoaderGuid, Parameter);
 }
 
 EFI_STATUS

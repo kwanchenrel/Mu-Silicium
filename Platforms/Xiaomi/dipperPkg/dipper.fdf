@@ -102,6 +102,12 @@ READ_LOCK_STATUS   = TRUE
   #  SECTION UI = "DeviceTreeBlob"
   #}
 
+  # HakiOS Bare-Metal XNU Loader
+  FILE APPLICATION = 4A7F2E10-9B5C-4D3E-8F1A-2B3C4D5E6F70 {
+    SECTION PE32 = dipperPkg/Binaries/loader.efi
+    SECTION UI = "HakiOSLoader"
+  }
+
   !include QcomPkg/Extra.fdf.inc
 
 [FV.FVMAIN_COMPACT]
